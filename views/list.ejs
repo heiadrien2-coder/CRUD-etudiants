@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des étudiants</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #4CAF50; color: white; }
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; color: white; margin-right: 5px; border: none; cursor: pointer; }
+        .btn-add { background: #2196F3; display: inline-block; margin-bottom: 15px; }
+        .btn-edit { background: #ff9800; }
+        .btn-delete { background: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>Liste des étudiants</h1>
+    <a href="/etudiants/add" class="btn btn-add">+ Ajouter un étudiant</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Âge</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% etudiants.forEach(etu => { %>
+                <tr>
+                    <td><%= etu.id %></td>
+                    <td><%= etu.nom %></td>
+                    <td><%= etu.prenom %></td>
+                    <td><%= etu.email %></td>
+                    <td><%= etu.age %></td>
+                    <td>
+                        <a href="/etudiants/edit/<%= etu.id %>" class="btn btn-edit">Modifier</a>
+                        <form action="/etudiants/delete/<%= etu.id %>" method="POST" style="display:inline;"
+                              onsubmit="return confirm('Supprimer cet étudiant ?');">
+                            <button type="submit" class="btn btn-delete">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
